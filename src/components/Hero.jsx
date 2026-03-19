@@ -38,6 +38,9 @@ export default function Hero() {
       {/* Soft top overlay */}
       <div className="absolute inset-x-0 top-0 h-24 z-[1] bg-gradient-to-b from-white/20 to-transparent" />
 
+      {/* Mobile readability: stronger fade from mid-section down to clear text zone */}
+      <div className="absolute inset-x-0 top-[40%] bottom-0 z-[1] bg-gradient-to-b from-transparent via-white/70 to-white sm:top-[55%] sm:via-white/40" />
+
       {/* Hero content — blur reveal with stagger */}
       <div ref={heroRef} className="relative z-[2] text-center max-w-2xl mx-auto px-6 pt-32 pb-20">
         <p className={`reveal ${heroVisible ? 'visible' : ''} text-xs uppercase tracking-[3px] text-text-muted font-medium mb-6`}>
@@ -90,7 +93,7 @@ export default function Hero() {
       </div>
 
       {/* Bottom fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 z-[1] bg-gradient-to-b from-transparent to-white" />
+      <div className="absolute bottom-0 left-0 right-0 h-20 z-[1] bg-gradient-to-b from-transparent to-white" />
     </section>
   );
 }
