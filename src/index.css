@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  /* Color tokens — warm gold/bronze institutional palette */
+  --color-bg-primary: #FAF8F4;
+  --color-bg-warm: #F3EEE4;
+  --color-bg-white: #FFFFFF;
+
+  --color-text-primary: #2A2118;
+  --color-text-secondary: #6B5E50;
+  --color-text-muted: #9C9184;
+
+  --color-accent: #8B6914;
+  --color-accent-hover: #A67C1A;
+  --color-warm-dark: #3D2E12;
+  --color-warm-mid: #6B5530;
+  --color-taupe: #C4B49A;
+  --color-sand: #E8DFD0;
+  --color-cream: #F5F0E8;
+  --color-off-white: #F0EAD8;
+
+  --color-separator: #E5DDD0;
+
+  /* Typography */
+  --font-serif: 'Instrument Serif', serif;
+  --font-sans: 'Inter', sans-serif;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Base styles */
+body {
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+  background: var(--color-bg-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Serif headline utility */
+.font-headline {
+  font-family: var(--font-serif);
+}
+
+/* Selection color */
+::selection {
+  background: var(--color-warm-dark);
+  color: white;
+}
+
+/* ─── Blur-reveal animations (CSS only, off main thread) ─── */
+
+.reveal {
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(20px);
+  transition:
+    opacity 0.8s cubic-bezier(0.23, 1, 0.32, 1),
+    filter 0.8s cubic-bezier(0.23, 1, 0.32, 1),
+    transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  will-change: opacity, filter, transform;
+}
+
+.reveal.visible {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translateY(0);
+}
+
+/* Stagger delay utilities */
+.reveal-d1 { transition-delay: 0.08s; }
+.reveal-d2 { transition-delay: 0.16s; }
+.reveal-d3 { transition-delay: 0.24s; }
+.reveal-d4 { transition-delay: 0.32s; }
+.reveal-d5 { transition-delay: 0.40s; }
+
+/* Scale-up variant for cards */
+.reveal-scale {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(24px) scale(0.97);
+  transition:
+    opacity 0.7s cubic-bezier(0.23, 1, 0.32, 1),
+    filter 0.7s cubic-bezier(0.23, 1, 0.32, 1),
+    transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+  will-change: opacity, filter, transform;
+}
+
+.reveal-scale.visible {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translateY(0) scale(1);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal-scale {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}
